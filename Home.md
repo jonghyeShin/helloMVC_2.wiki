@@ -3,7 +3,7 @@ Welcome to the helloMVC_2 wiki!
 
 src
 
-controller DoLogin.java, Home.java
+controller DoLogin.java, DoRegister, Home.java
 
 model Customer.java
 
@@ -11,34 +11,22 @@ service CustomerService.java
 
 view
 
-error.jsp, help.jsp, loginform.js, success.jsp
+error.jsp, help.jsp, loginFail.jsp, loginform.jsp, registerForm.jsp, success.jsp
 
 index.jsp
 
 
 <프로그램 동작 원리>
-1. index.jsp에서 go to login page 클릭. Home.java로 이동. action값=login.
-2. Home.java에서 action값=login으로 저장되고, action값이 login이면 loginform.jsp로 이동.
-3. loginform.jsp에서 아이디를 입력함. press를 누르면 DoLogin.java로 이동.
-
-4.DoLogin.java에서 customerId값(아이디)를 저장하고,
-
-고객의 정보를 가지고 있으며(Hash Map) 추가고 찾을 수도 있는 CustomerService 객체 생성.
-
-customerId값을 이용하여 고객을 찾아서 고객 객체를 customer에 저장.
-
-bin에 customer를 "customer"로 저장. ->나중에 success.jsp에서 사용할 수 있음.
-
-ArrayList에 3명의 고객을 정보를 저장. bin에 리스트를 "customerList"로 저장.
-
-success.jsp로 이동.
-
-
-5.success.jsp에서 bin에 저장된 customer를 이용하여 고객의 id, name, email 출력.
-
-bin에 저장된 customerList를 이용하여 리스트에 저장된 세명의 고객의 id, name, email를 출력.
-
-
+1. index.jsp에서 go to register page 클릭. Home.java로 이동. action값=register.
+2. Home.java에서 action값=register으로 저장되고, registerForm.jsp로 이동.
+3. registForm.jsp에서 회원가입 폼 작성. doRegister로 이동.
+4. doRegister에서 고객의 정보를 객체에 저장. bin에 customer 객체 저장. 성공하면 registerSuccess로 이동.
+5. bin 객체를 이용하여 고객의 정보를 출력. index로 다시 이동.
+6. go to login page 클릭.
+7. Home.java로 이동 후 loginform.jsp로 이동.
+8. 아이디와 패스워드 입력. doLogin으로 이동.
+9. id와 password를 이용해서 password가 일치하는지 검사하여 맞다면 success.jsp로 이동.
+10. bin 객체를 이용하여 고객의 정보 출력.
 
 <코드 설명>
 
